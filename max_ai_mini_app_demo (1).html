@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090a12">
+<title>МАКС — Ваш ИИ помощник</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#090a12;--panel:#131522;--panel2:#191c2d;--text:#f5f6ff;--muted:#9da3bb;--purple:#8b5cf6;--cyan:#45d6e8;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29204b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:20px 16px 92px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 8px 28px #7250df55}
+.brand strong{display:block;font-size:17px;letter-spacing:.3px}.brand small{color:var(--muted);font-size:11px}
+.credits{border:1px solid #8b5cf655;background:#8b5cf61c;padding:9px 12px;border-radius:14px;font-weight:700;color:#d8c8ff}
+.hero{padding:22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,#20183a,#151a2b 65%,#10232b);position:relative;overflow:hidden;margin-bottom:23px}
+.hero:after{content:"✦";position:absolute;right:20px;top:10px;font-size:100px;color:#ffffff0b}
+.eyebrow{color:#b9a4ff;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:1.5px}
+h1{font-size:27px;line-height:1.15;margin:9px 0}.hero p{color:#c1c5d8;margin:0 0 17px;max-width:270px;font-size:13px}
+.primary{border:0;border-radius:13px;padding:12px 16px;color:white;font-weight:750;background:linear-gradient(100deg,var(--purple),#536fe9);box-shadow:0 7px 22px #7857e744}
+.section{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 12px}.section h2{font-size:16px;margin:0}.section span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tool{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:15px;min-height:133px;text-align:left;color:var(--text);cursor:pointer}
+.tool:active{transform:scale(.98)}.tool .ico{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:13px;background:#8b5cf626}
+.tool b{display:block;font-size:14px;margin-bottom:4px}.tool small{color:var(--muted);font-size:11px}
+.chatbox{border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:19px;margin-top:12px}
+.chatrow{display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#35c5d7);display:grid;place-items:center;font-weight:900}
+.chatrow div:nth-child(2){flex:1}.chatrow b{font-size:13px}.chatrow small{display:block;color:var(--muted);font-size:11px}
+.chatinput{display:flex;gap:8px;margin-top:13px}.chatinput input,.prompt{width:100%;background:#0d0f19;border:1px solid var(--line);border-radius:12px;color:white;padding:12px;outline:none}
+.chatinput button{border:0;border-radius:12px;background:#7655dc;color:white;padding:0 15px;font-weight:700}
+.notice{color:#aeb4ca;font-size:10px;margin:17px 3px 0}
+.page{display:none}.page.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin-top:12px}
+textarea.prompt{min-height:105px;resize:vertical;margin:10px 0}
+.action{width:100%;margin-top:10px}.muted{color:var(--muted);font-size:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d0f19ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.navinner{width:100%;max-width:520px;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}
+.nav button{border:0;background:none;color:#858ba4;font-size:10px;display:grid;gap:3px;justify-items:center;padding:4px 12px}
+.nav button span{font-size:19px}.nav button.active{color:#c8b5ff}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#25283a;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12px;display:none;max-width:90%;z-index:10}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">М</div><div><strong>МАКС</strong><small>ВАШ ИИ ПОМОЩНИК</small></div></div>
+ <div class="credits">✦ <span id="creditCount">50</span> кредитов</div>
+</header>
+
+<main id="home" class="page active">
+ <section class="hero">
+  <div class="eyebrow">ТВОЯ AI-СТУДИЯ</div>
+  <h1>Привет! Я МАКС 👋</h1>
+  <p>Помогу создавать идеи, тексты, изображения и многое другое.</p>
+  <button class="primary" onclick="showPage('assistant')">Начать общение →</button>
+ </section>
+ <div class="section"><h2>Инструменты</h2><span>Выбери задачу</span></div>
+ <div class="grid">
+  <button class="tool" onclick="openTool('text')"><div class="ico">✍️</div><b>AI-копирайтер</b><small>Посты, идеи и описания</small></button>
+  <button class="tool" onclick="openTool('image')"><div class="ico">🎨</div><b>AI-изображения</b><small>Создание картинок по описанию</small></button>
+  <button class="tool" onclick="openTool('video')"><div class="ico">🎬</div><b>AI-видео</b><small>Идеи и сценарии роликов</small></button>
+  <button class="tool" onclick="showPage('assistant')"><div class="ico">🤖</div><b>Умный помощник</b><small>Ответы и помощь 24/7</small></button>
+ </div>
+ <div class="section"><h2>Помощник МАКС</h2><span>Всегда на связи</span></div>
+ <div class="chatbox"><div class="chatrow"><div class="avatar">М</div><div><b>МАКС AI</b><small>Готов помочь с твоей задачей</small></div><span>🟢</span></div><button class="primary action" onclick="showPage('assistant')">Открыть чат</button></div>
+ <p class="notice">Демо-версия: ответы и генерации пока имитируются. Для реальной работы подключим защищённый сервер и AI-модели.</p>
+</main>
+
+<section id="assistant" class="page">
+ <div class="section"><h2>🤖 Чат с МАКС</h2><span>AI-помощник</span></div>
+ <div class="panel"><div class="chatrow"><div class="avatar">М</div><div><b>Привет! Я МАКС.</b><small>Напиши, чем могу помочь.</small></div></div><div id="messages" class="muted" style="margin-top:16px">Это демонстрационный чат. После подключения AI API здесь появятся настоящие ответы.</div>
+ <div class="chatinput"><input id="chatText" placeholder="Напиши сообщение..."><button onclick="sendChat()">➤</button></div></div>
+</section>
+
+<section id="toolpage" class="page">
+ <div class="section"><h2 id="toolTitle">AI-инструмент</h2><span id="toolCost">1 кредит</span></div>
+ <div class="panel"><p class="muted" id="toolDescription">Опиши, что нужно создать.</p><textarea id="toolPrompt" class="prompt" placeholder="Например: придумай современный рекламный пост для кофейни..."></textarea><button class="primary action" onclick="runTool()">Создать результат</button><div id="toolResult" class="muted" style="margin-top:14px"></div></div>
+ <p class="notice">В этой версии результат демонстрационный. Подключение генерации будет следующим этапом.</p>
+</section>
+
+<section id="wallet" class="page">
+ <div class="section"><h2>💎 Мои кредиты</h2><span>Демо-баланс</span></div>
+ <div class="panel"><div class="eyebrow">ТЕКУЩИЙ БАЛАНС</div><h1 style="font-size:36px">✦ <span id="walletCount">50</span></h1><p class="muted">Стартовые тестовые кредиты. Пока нельзя купить или вывести.</p></div>
+ <div class="section"><h2>Стоимость действий</h2></div>
+ <div class="panel muted">Текст — 1 кредит<br><br>AI-чат — 1 кредит<br><br>Изображение — 10 кредитов<br><br>Видео — 30 кредитов</div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section"><h2>👤 Профиль</h2></div>
+ <div class="panel"><div class="chatrow"><div class="avatar">М</div><div><b id="userName">Пользователь МАКС</b><small id="userInfo">Telegram Mini App</small></div></div></div>
+ <div class="panel muted">История запросов<br><br>Здесь будут храниться твои последние генерации после подключения базы данных.</div>
+</section>
+</div>
+
+<nav class="nav"><div class="navinner">
+ <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Главная</button>
+ <button data-page="assistant" onclick="showPage('assistant')"><span>🤖</span>Помощник</button>
+ <button data-page="wallet" onclick="showPage('wallet')"><span>✦</span>Кредиты</button>
+ <button data-page="profile" onclick="showPage('profile')"><span>☺</span>Профиль</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe?.user){const u=tg.initDataUnsafe.user;document.getElementById('userName').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Пользователь';document.getElementById('userInfo').textContent=u.username?'@'+u.username:'Ваш Telegram-профиль';}}
+let credits=50,currentTool='text';
+const tools={text:{title:'✍️ AI-копирайтер',cost:1,desc:'Создай пост, рекламный текст, описание товара или контент-план.',placeholder:'Например: рекламный пост для кофейни...'},image:{title:'🎨 AI-изображения',cost:10,desc:'Опиши изображение, которое хочешь получить.',placeholder:'Например: футуристический город на закате...'},video:{title:'🎬 AI-видео',cost:30,desc:'Опиши идею ролика или попроси подготовить сценарий.',placeholder:'Например: короткий ролик о новом кафе...'}};
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function updateCredits(){document.getElementById('creditCount').textContent=credits;document.getElementById('walletCount').textContent=credits}
+function openTool(type){currentTool=type;const t=tools[type];document.getElementById('toolTitle').textContent=t.title;document.getElementById('toolCost').textContent=t.cost+' кредитов';document.getElementById('toolDescription').textContent=t.desc;document.getElementById('toolPrompt').placeholder=t.placeholder;document.getElementById('toolPrompt').value='';document.getElementById('toolResult').textContent='';showPage('toolpage')}
+function runTool(){const prompt=document.getElementById('toolPrompt').value.trim(),t=tools[currentTool];if(!prompt)return toast('Сначала напиши описание задачи');if(credits<t.cost)return toast('Недостаточно демонстрационных кредитов');credits-=t.cost;updateCredits();document.getElementById('toolResult').textContent='Заявка принята в демо-режиме. После подключения AI-сервера здесь появится готовый результат. Твой запрос: '+prompt;toast('Списано '+t.cost+' кредитов (демо)')}
+function sendChat(){const input=document.getElementById('chatText'),v=input.value.trim();if(!v)return;const m=document.getElementById('messages');m.innerHTML='<b>Ты:</b> '+escapeHtml(v)+'<br><br><b>МАКС:</b> Я получил сообщение! Сейчас чат работает в демонстрационном режиме. После подключения AI-модели смогу отвечать на вопросы.';input.value='';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+updateCredits();
+</script>
+</body></html>
